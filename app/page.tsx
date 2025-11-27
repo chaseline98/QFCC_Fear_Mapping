@@ -1,64 +1,110 @@
 import Image from "next/image";
+import SoulWare from "./components/SoulWare";
+import DiagnosticTile from "./components/DiagnosticTile";
+import RecognitionPatch from "./components/RecognitionPatch";
+import CTAButton from "./components/CTAButton";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <div className="min-h-screen text-[var(--text-primary)]">
+      <main className="mx-auto flex w-full max-w-4xl flex-col gap-16 px-6 py-16">
+        <header className="flex flex-col items-center text-center animate-fadeIn">
+          <div className="relative mb-6 flex h-40 w-40 items-center justify-center logo-drift">
+            <div className="absolute inset-0 rounded-full bg-[var(--orange-soul)]/15 blur-3xl" />
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/images/jenn-yugen-jukanji-logo-red.png"
+              alt="Jenn Yūgen Jukanji mark"
+              width={180}
+              height={180}
+              className="relative z-10 drop-shadow-[0_15px_35px_rgba(204,26,26,0.3)]"
+              priority
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          </div>
+
+          <p className="font-oswald uppercase tracking-[0.35em] text-xs text-[var(--text-secondary)]">
+            Mission 1 // Awareness Patch v1.0
+          </p>
+
+          <h1 className="mt-3 font-spaceGrotesk text-3xl sm:text-4xl font-semibold text-[var(--text-primary)] leading-tight">
+            <SoulWare /> OS // Quack for Courage Diagnostic
+          </h1>
+
+          <p className="mt-4 max-w-2xl font-inter text-[var(--text-primary)]/80">
+            Welcome to The Circle — the activation space for upgrading the code
+            running your day.
+          </p>
+        </header>
+
+        <section
+          className="
+            rounded-[30px]
+            border-[3px]
+            border-[var(--card-border)]
+            bg-white/95
+            p-10
+            shadow-[0_20px_60px_rgba(171,181,160,0.25)]
+            animate-slideUp
+          "
+        >
+          <div className="space-y-6 font-inter leading-relaxed text-[var(--text-primary)]/90">
+            <p>
+              You are inside <strong><SoulWare /> OS</strong>, the internal
+              operating system written through talent, time, and experience.
+              Some of that code was built for a world that no longer exists.
+              Today begins the upgrade.
+            </p>
+            <p>
+              Mission 1 is not about control — it is about exposure. You will
+              trace your reflexes, meet the autopilot that has been steering
+              your choices, and reclaim authorship of your next move.
+            </p>
+          </div>
+
+          <h2 className="mt-12 mb-3 font-oswald uppercase tracking-[0.35em] text-[var(--text-secondary)] text-sm">
+            SoulWare OS Diagnostic Flow
+          </h2>
+          <div className="h-[2px] w-full bg-[var(--warm-stone)]/40 rounded-full mb-10" />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <DiagnosticTile
+              title="Arena Identifier"
+              description="Lock onto the environment that activates your reflexes so the system can narrow its scan."
+            />
+            <DiagnosticTile
+              title="Reflex Loop Scan"
+              description="Surface the automatic reactions that fire before you even realize you have a choice."
+            />
+            <DiagnosticTile
+              title="Pattern Recognition"
+              description="Map repeating behaviors and emotional signatures that keep looping in the background."
+            />
+            <DiagnosticTile
+              title="Insight Summary"
+              description="Translate the scan into a focused brief you can act on when entering your Arena."
+            />
+          </div>
+
+          <RecognitionPatch />
+
+          <div className="mt-12 text-center">
+            <p className="mb-3 font-inter text-sm text-[var(--text-primary)]/70">
+              Run your first Override Sequence — a 2-minute scan detecting your
+              primary reflex loop. This isn’t a quiz — it’s a code log.
+            </p>
+            <CTAButton href="/arena" label="Enter Arena Selection" />
+          </div>
+        </section>
+
+        <footer className="flex flex-col items-center gap-4 text-center text-xs uppercase tracking-[0.35em] text-[var(--text-secondary)]">
+          <Image
+            src="/images/jenn-yugen-jukanji-logo-red.png"
+            alt="Jenn Yūgen Jukanji mark"
+            width={50}
+            height={50}
+            className="opacity-85 drop-shadow-[0_8px_18px_rgba(204,26,26,0.25)]"
+          />
+          <p>The Circle — A Jenn Yūgen Community</p>
+        </footer>
       </main>
     </div>
   );
